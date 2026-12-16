@@ -1,6 +1,7 @@
 #include "ll/api/memory/Hook.h"
 #include "mod/SkinProbe.h"
 #include "mc/client/components/ClientSkinSystem.h"
+#include "mc/deps/core/image/Image.h"
 
 #include <cstddef>
 #include <cstdint>
