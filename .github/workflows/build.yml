@@ -1,0 +1,41 @@
+name: Build LeviLamina client mod
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build-client:
+    runs-on: windows-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up xmake
+        uses: xmake-io/github-action-setup-xmake@v1
+
+      - name: Set up LLVM
+        uses: ZhongRuoyu/setup-llvm@v0
+        with:
+          llvm-version: 22
+
+      - name: Update xmake repositories
+        run: xmake repo -u
+
+      - name: Configure Windows client build
+        run: xmake f -y -p windows -a x64 -m release --target_type=client
+
+      - name: Build mod
+        run: xmake -y
+
+      - name: Save build output
+        uses: actions/upload-artifact@v4
+        with:
+          name: skin-probe-client-windows-x64
+          path: bin/**
+          if-no-files-found: error
