@@ -23,7 +23,7 @@ LL_AUTO_TYPE_STATIC_HOOK(
 ) {
     origin(client, resourceLoadManager, clientSkin, skin, image, capeImage, isAsync, geoFinishedCallback);
 
-    SkinProbe::getInstance().getSelf().getLogger().info(
+    skin_probe::SkinProbe::getInstance().getSelf().getLogger().info(
         "Skin update observed: skin image {}, cape image {}, async {}",
         image != nullptr,
         capeImage != nullptr,
