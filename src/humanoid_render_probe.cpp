@@ -11,7 +11,7 @@ LL_AUTO_TYPE_INSTANCE_HOOK(
     HumanoidRenderObserver,
     ll::memory::HookPriority::Normal,
     DataDrivenRenderer_tempComponent_HumanoidAdditionalRendering,
-    &DataDrivenRenderer_tempComponent_HumanoidAdditionalRendering::render,
+    &DataDrivenRenderer_tempComponent_HumanoidAdditionalRendering::$render,
     void,
     BaseActorRenderContext& renderContext,
     ActorRenderData& actorRenderData,
